@@ -1,19 +1,20 @@
-import { useParams, Link } from 'react-router-dom';
-import { usePokemonDetails } from '../hooks/usePokemonDetails';
-import { Spinner } from '../components/ui/Spinner';
-import { ErrorMessage } from '../components/ui/ErrorMessage';
-import { PokemonInfo } from '../components/pokemon/PokemonInfo';
-import { PokemonTypes } from '../components/pokemon/PokemonTypes';
-import { PokemonStats } from '../components/pokemon/PokemonStats';
-import { PokemonAbilities } from '../components/pokemon/PokemonAbilities';
-import { PokemonSpritesDisplay } from '../components/pokemon/PokemonSprites';
-import { PokemonMoves } from '../components/pokemon/PokemonMoves';
-import { SearchBar } from '../components/search/SearchBar';
-import { formatPokemonName, formatPokemonId } from '../utils/formatters';
+import { useParams, Link } from "react-router-dom";
+import { usePokemonDetails } from "../hooks/usePokemonDetails";
+import { Spinner } from "../components/ui/Spinner";
+import { ErrorMessage } from "../components/ui/ErrorMessage";
+import { PokemonInfo } from "../components/pokemon/PokemonInfo";
+import { PokemonTypes } from "../components/pokemon/PokemonTypes";
+import { PokemonStats } from "../components/pokemon/PokemonStats";
+import { PokemonAbilities } from "../components/pokemon/PokemonAbilities";
+import { PokemonSpritesDisplay } from "../components/pokemon/PokemonSprites";
+import { PokemonMoves } from "../components/pokemon/PokemonMoves";
+import { PokemonEvolutionChain } from "../components/pokemon/PokemonEvolutionChain";
+import { SearchBar } from "../components/search/SearchBar";
+import { formatPokemonName, formatPokemonId } from "../utils/formatters";
 
 export function PokemonDetailPage() {
   const { name } = useParams<{ name: string }>();
-  const { data: pokemon, isLoading, error } = usePokemonDetails(name || '');
+  const { data: pokemon, isLoading, error } = usePokemonDetails(name || "");
 
   if (isLoading) {
     return (
@@ -40,7 +41,7 @@ export function PokemonDetailPage() {
   }
 
   const mainSprite =
-    pokemon.sprites.other?.['official-artwork']?.front_default ||
+    pokemon.sprites.other?.["official-artwork"]?.front_default ||
     pokemon.sprites.front_default;
 
   return (
@@ -76,6 +77,10 @@ export function PokemonDetailPage() {
       </div>
 
       <div className="grid gap-6 md:grid-cols-2">
+        <PokemonEvolutionChain
+          speciesName={pokemon.species.name}
+          currentPokemonName={pokemon.name}
+        />
         <PokemonStats stats={pokemon.stats} />
         <div className="space-y-6">
           <PokemonInfo pokemon={pokemon} />
